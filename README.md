@@ -131,63 +131,63 @@ fastapi-backend/
 ## ✨ Tính Năng Chính
 
 ### 🛒 **E-commerce Core**
-- ✅ Xem danh sách sản phẩm với filter, sort, search
-- ✅ Chi tiết sản phẩm với hình ảnh, mô tả, đánh giá
-- ✅ Giỏ hàng realtime với cập nhật số lượng
-- ✅ Wishlist (Danh sách yêu thích)
-- ✅ Đặt hàng với COD, Stripe, VNPay
-- ✅ Theo dõi đơn hàng realtime
-- ✅ Quản lý profile người dùng
+-  Xem danh sách sản phẩm với filter, sort, search
+-  Chi tiết sản phẩm với hình ảnh, mô tả, đánh giá
+-  Giỏ hàng realtime với cập nhật số lượng
+-  Wishlist (Danh sách yêu thích)
+-  Đặt hàng với COD, Stripe, VNPay
+-  Theo dõi đơn hàng realtime
+-  Quản lý profile người dùng
 
 ### 🤖 **AI Chatbot (RAG)**
-- ✅ Chatbot thông minh tư vấn sản phẩm
-- ✅ Tìm kiếm sản phẩm bằng ngôn ngữ tự nhiên
-- ✅ Vector Search với MongoDB Atlas
-- ✅ Embeddings từ Google Gemini (768 dimensions)
-- ✅ Response từ Gemini 1.5 Flash
-- ✅ Context từ Products, Blogs, Categories
+-  Chatbot thông minh tư vấn sản phẩm
+-  Tìm kiếm sản phẩm bằng ngôn ngữ tự nhiên
+-  Vector Search với MongoDB Atlas
+-  Embeddings từ Google Gemini (768 dimensions)
+-  Response từ Gemini 1.5 Flash
+-  Context từ Products, Blogs, Categories
 
 ### 👔 **Quản Lý Admin/Staff**
-- ✅ Dashboard với thống kê, biểu đồ
-- ✅ Quản lý sản phẩm (CRUD)
-- ✅ Quản lý đơn hàng, cập nhật trạng thái
-- ✅ Quản lý categories
-- ✅ Quản lý blog (thêm, sửa, xóa, publish)
-- ✅ Quản lý testimonials (duyệt đánh giá)
-- ✅ Quản lý khách hàng
-- ✅ Báo cáo doanh thu chi tiết
-- ✅ Phân quyền Admin vs Staff
+-  Dashboard với thống kê, biểu đồ
+-  Quản lý sản phẩm (CRUD)
+-  Quản lý đơn hàng, cập nhật trạng thái
+-  Quản lý categories
+-  Quản lý blog (thêm, sửa, xóa, publish)
+-  Quản lý testimonials (duyệt đánh giá)
+-  Quản lý khách hàng
+-  Báo cáo doanh thu chi tiết
+-  Phân quyền Admin vs Staff
 
 ### 🔐 **Authentication & Security**
-- ✅ JWT Authentication (httponly cookies)
-- ✅ Password hashing với bcrypt
-- ✅ Email verification
-- ✅ Role-based access control (Admin/Staff/Customer)
-- ✅ Secure payment integration
+-  JWT Authentication (httponly cookies)
+-  Password hashing với bcrypt
+-  Email verification
+-  Role-based access control (Admin/Staff/Customer)
+-  Secure payment integration
 
 ### 💳 **Payment Integration**
-- ✅ Cash on Delivery (COD)
-- ✅ Stripe Payment Gateway
-- ✅ VNPay (Vietnamese Payment)
-- ✅ Payment verification & webhooks
+-  Cash on Delivery (COD)
+-  Stripe Payment Gateway
+-  VNPay (Vietnamese Payment)
+-  Payment verification & webhooks
 
 ### 📧 **Email Service**
-- ✅ Welcome email sau khi đăng ký
-- ✅ Email verification
-- ✅ Order confirmation emails
-- ✅ SMTP integration (Gmail)
+-  Welcome email sau khi đăng ký
+-  Email verification
+-  Order confirmation emails
+-  SMTP integration (Gmail)
 
 ### 📝 **Blog System**
-- ✅ Tạo và quản lý blog posts
-- ✅ Categories cho blogs
-- ✅ Publish/Draft status
-- ✅ Featured images
-- ✅ Tìm kiếm và filter blogs
+-  Tạo và quản lý blog posts
+-  Categories cho blogs
+-  Publish/Draft status
+-  Featured images
+-  Tìm kiếm và filter blogs
 
 ### ⭐ **Reviews & Testimonials**
-- ✅ Đánh giá sản phẩm (1-5 sao)
-- ✅ Testimonials từ khách hàng
-- ✅ Admin duyệt testimonials
+-  Đánh giá sản phẩm (1-5 sao)
+-  Testimonials từ khách hàng
+-  Admin duyệt testimonials
 
 ---
 
