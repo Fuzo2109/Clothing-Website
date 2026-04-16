@@ -2,15 +2,15 @@
 import React, { useContext } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom"; // Router để điều hướng
 import { FaSquarePlus } from "react-icons/fa6"; // Icon thêm sản phẩm
-import { FaListAlt, FaUsers, FaChartBar, FaStar, FaCog } from "react-icons/fa"; // Icon danh sách, khách hàng, báo cáo, testimonials và settings
+import { FaListAlt, FaUsers, FaChartBar, FaStar, FaCog, FaNewspaper } from "react-icons/fa"; // Icon danh sách, khách hàng, báo cáo, testimonials, settings và blogs
 import { MdFactCheck } from "react-icons/md"; // Icon đơn hàng
 import { BiLogOut } from "react-icons/bi"; // Icon đăng xuất
 import { ShopContext } from "../../context/ShopContext"; // Context để sử dụng axios và navigate
 import toast from "react-hot-toast"; // Thư viện thông báo
 
 const Sidebar = () => {
-  // Lấy navigate, axios và logoutUser từ context để sử dụng
-  const { navigate, axios, logoutUser } = useContext(ShopContext);
+  // Lấy navigate, axios, logoutUser và userRole từ context để sử dụng
+  const { navigate, axios, logoutUser, userRole } = useContext(ShopContext);
 
   // Hàm xử lý đăng xuất - Sử dụng logoutUser từ context để đảm bảo đồng bộ
   const logout = async () => {
@@ -24,43 +24,59 @@ const Sidebar = () => {
   };
 
   // Mảng chứa các menu item của sidebar
-  const navItems = [
+  const allNavItems = [
     {
       path: "/admin", // Đường dẫn trang thêm sản phẩm
       label: "Thêm sản phẩm", // Nhãn hiển thị
       icon: <FaSquarePlus/>, // Icon thêm
+      roles: ['admin', 'staff'], // ← Staff có quyền
     },
     {
       path: "/admin/list", // Đường dẫn trang danh sách sản phẩm
       label: "Danh sách", // Nhãn hiển thị
       icon: <FaListAlt/>, // Icon danh sách
+      roles: ['admin', 'staff'], // ← Staff có quyền
     },
     {
       path: "/admin/orders", // Đường dẫn trang đơn hàng
       label: "Đơn hàng", // Nhãn hiển thị
       icon: <MdFactCheck/>, // Icon đơn hàng
+      roles: ['admin', 'staff'], // ← Staff có quyền
+    },
+    {
+      path: "/admin/blogs", // Đường dẫn trang quản lý blogs
+      label: "Blogs", // Nhãn hiển thị
+      icon: <FaNewspaper/>, // Icon blogs
+      roles: ['admin', 'staff'], // ← Staff có quyền
     },
     {
       path: "/admin/customers", // Đường dẫn trang danh sách khách hàng
       label: "Khách hàng", // Nhãn hiển thị
       icon: <FaUsers/>, // Icon khách hàng
+      roles: ['admin'], // ← Chỉ admin
     },
     {
       path: "/admin/testimonials", // Đường dẫn trang quản lý testimonials
       label: "Đánh giá", // Nhãn hiển thị
       icon: <FaStar/>, // Icon testimonials
+      roles: ['admin'], // ← Chỉ admin
     },
     {
       path: "/admin/report", // Đường dẫn trang báo cáo thống kê
       label: "Báo cáo", // Nhãn hiển thị
       icon: <FaChartBar/>, // Icon báo cáo
+      roles: ['admin'], // ← Chỉ admin
     },
     {
       path: "/admin/settings", // Đường dẫn trang quản lý settings
       label: "Cài đặt", // Nhãn hiển thị
       icon: <FaCog/>, // Icon settings
+      roles: ['admin'], // ← Chỉ admin
     },
   ];
+
+  // Filter menu items dựa trên role của user
+  const navItems = allNavItems.filter(item => item.roles.includes(userRole));
 
   return (
       <div className="mx-auto max-w-[1440px] flex flex-col sm:flex-row">
@@ -82,7 +98,9 @@ const Sidebar = () => {
                   <span className="absolute -bottom-1 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-gray-900 to-transparent opacity-20"></span>
                 </h1>
                 <div className="flex items-center gap-2 px-4 py-1.5 bg-gray-900 rounded-full shadow-sm">
-                  <span className="text-[9px] md:text-[10px] text-white font-bold tracking-[0.2em] uppercase">Quản trị viên</span>
+                  <span className="text-[9px] md:text-[10px] text-white font-bold tracking-[0.2em] uppercase">
+                    {userRole === 'staff' ? 'Nhân viên' : 'Quản trị viên'}
+                  </span>
                   <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></span>
                 </div>
               </Link>

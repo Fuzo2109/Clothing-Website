@@ -514,6 +514,7 @@ const ShopContextProvider = ({ children }) => {
     user,
     isAdmin,
     setIsAdmin,
+    userRole: user?.role || null, // ← Expose user role để components có thể check quyền
     cartItems,
     setCartItems,
     searchQuery,

@@ -17,6 +17,8 @@ import PlaceOrder from './pages/PlaceOrder'
 import Sidebar from './components/admin/Sidebar'
 import List from './pages/admin/List'
 import AddProduct from './pages/admin/AddProduct'
+import AddBlog from './pages/admin/AddBlog' // Import AddBlog page
+import ListBlog from './pages/admin/ListBlog' // Import ListBlog page
 import MyOrders from './pages/MyOrders'
 import Orders from './pages/admin/Orders'
 import ListCustomer from './pages/admin/ListCustomer' // Import ListCustomer page
@@ -28,6 +30,7 @@ import Wishlist from './pages/Wishlist' // Import Wishlist page
 import VerifyEmail from './pages/VerifyEmail' // Import VerifyEmail page
 import Blogs from './pages/Blogs' // Import Blogs page
 import BlogDetails from './pages/BlogDetails' // Import BlogDetails page
+import About from './pages/About' // Import About page
 import Profile from './pages/Profile' // Import Profile page
 import ChatWidget from './components/ChatWidget' // Import ChatWidget
 import ChatModal from './components/ChatModal' // Import ChatModal
@@ -61,6 +64,7 @@ const App = () => {
         <Route path='/collection/:category' element={<CategoryCollection />}/>
         <Route path='/collection/:category/:id' element={<ProductDetails/>}/>
         <Route path='/testimonial' element={<Testimonial/>}/>
+        <Route path='/about' element={<About/>}/>
         <Route path='/contact' element={<Contact/>}/>
         <Route path='/place-order' element={<PlaceOrder />}/>
         <Route path='/my-orders' element={<MyOrders />}/>
@@ -77,6 +81,9 @@ const App = () => {
             <Route index element={isAdmin ? <AddProduct /> : null}/>
             <Route path='list' element={isAdmin ? <List /> : null}/>
             <Route path='orders' element={isAdmin ? <Orders /> : null}/>
+            <Route path='blogs' element={isAdmin ? <ListBlog /> : null}/>
+            <Route path='add-blog' element={isAdmin ? <AddBlog /> : null}/>
+            <Route path='edit-blog/:id' element={isAdmin ? <AddBlog /> : null}/>
             <Route path='customers' element={isAdmin ? <ListCustomer /> : null}/>
             <Route path='testimonials' element={isAdmin ? <Testimonials /> : null}/>
             <Route path='report' element={isAdmin ? <Report /> : null}/>

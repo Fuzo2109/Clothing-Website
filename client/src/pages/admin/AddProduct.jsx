@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react' // import React và hooks useContext, useState
+import React, { useContext, useState, useEffect } from 'react' // import React và hooks useContext, useState, useEffect
 import upload_icon from "../../assets/upload_icon.png" // import ảnh mặc định cho ô upload
 import { toast } from 'react-hot-toast' // import toast để hiển thị thông báo
 import { ShopContext } from '../../context/ShopContext' // import context chứa axios, products, ...
@@ -74,14 +74,59 @@ const AddProduct = () => {
   const [description, setDescription] = useState("") // mô tả sản phẩm
   const [price, setPrice] = useState("10") // giá gốc
   const [offerPrice, setOfferPrice] = useState('10') // giá khuyến mãi
-  const [category, setCategory] = useState("Shirts & Polo") // danh mục mặc định
+  const [category, setCategory] = useState("") // danh mục (sẽ set sau khi fetch)
+  const [categories, setCategories] = useState([]) // danh sách categories từ API
   const [popular, setPopular] = useState(false) // flag sản phẩm popular
   const [sizes, setSizes] = useState([]) // mảng size được chọn
   const [quantity, setQuantity] = useState(0) // số lượng sản phẩm
   const [loading, setLoading] = useState(false) // loading state
   const [errors, setErrors] = useState({}) // validation errors
+  
+  // Details fields
+  const [material, setMaterial] = useState("") // Chất liệu
+  const [fit, setFit] = useState("") // Form dáng
+  const [care, setCare] = useState("") // Hướng dẫn bảo quản
+  const [features, setFeatures] = useState("") // Tính năng đặc biệt
+  const [origin, setOrigin] = useState("") // Xuất xứ
 
   const {axios} = useContext(ShopContext) // lấy axios từ context để gọi API
+
+  // Hàm lấy size options theo danh mục
+  const getSizeOptions = (categoryName) => {
+    switch(categoryName) {
+      case "Quần":
+        return ["29", "30", "31", "32", "33", "34"]
+      case "Giày Dép":
+        return ["40", "41", "42", "43", "44"]
+      case "Phụ Kiện":
+        return ["OneSize", "FreeSize"]
+      default:
+        return ["S", "M", "L", "XL", "XXL"]
+    }
+  }
+
+  // Lấy size options hiện tại
+  const currentSizeOptions = getSizeOptions(category)
+
+  // Fetch categories từ API khi component mount
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const { data } = await axios.get("/api/category/list")
+        if (data.success) {
+          setCategories(data.categories)
+          // Set danh mục đầu tiên làm mặc định
+          if (data.categories.length > 0) {
+            setCategory(data.categories[0].name)
+          }
+        }
+      } catch (error) {
+        console.error("Error fetching categories:", error)
+        toast.error("Không thể tải danh mục")
+      }
+    }
+    fetchCategories()
+  }, [axios])
 
   // Validation function
   const validateForm = () => {
@@ -134,6 +179,13 @@ const AddProduct = () => {
         sizes,
         popular,
         quantity,
+        details: {
+          material: material || "Chưa cập nhật",
+          fit: fit || "Chưa cập nhật",
+          care: care || "Chưa cập nhật",
+          features: features || "Chưa cập nhật",
+          origin: origin || "Chưa cập nhật"
+        }
       }
 
       const formData = new FormData() // tạo FormData để upload file
@@ -166,6 +218,11 @@ const AddProduct = () => {
         setPopular(false)
         setQuantity(0)
         setErrors({})
+        setMaterial("")
+        setFit("")
+        setCare("")
+        setFeatures("")
+        setOrigin("")
       } else {
         toast.error(data.message) // hiển thị lỗi từ server
       }
@@ -324,16 +381,22 @@ const AddProduct = () => {
                 Danh mục
               </label>
               <select 
-                onChange={(e) => setCategory(e.target.value)} 
+                onChange={(e) => {
+                  setCategory(e.target.value)
+                  setSizes([]) // Clear sizes khi đổi danh mục
+                }} 
                 value={category}
                 className='w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-gray-900 focus:ring-2 focus:ring-gray-900/20 outline-none bg-white transition-all duration-200 cursor-pointer'
               >
-                <option value="Shirts & Polo">Shirts & Polo</option>
-                <option value="Bottoms">Bottoms</option>
-                <option value="Outerwear">Outerwear</option>
-                <option value="InnerWear & Underwear">InnerWear & Underwear</option>
-                <option value="Shoes">Shoes</option>
-                <option value="Accessories">Accessories</option>
+                {categories.length === 0 ? (
+                  <option value="">Đang tải danh mục...</option>
+                ) : (
+                  categories.map((cat) => (
+                    <option key={cat._id} value={cat.name}>
+                      {cat.name}
+                    </option>
+                  ))
+                )}
               </select>
             </div>
             
@@ -415,7 +478,7 @@ const AddProduct = () => {
           </h3>
           
           <div className='flex flex-wrap gap-3'>
-            {['S', 'M', 'L', 'XL', 'XXL'].map((size) => (
+            {currentSizeOptions.map((size) => (
               <button
                 key={size}
                 type='button'
@@ -438,6 +501,86 @@ const AddProduct = () => {
               <span>⚠️</span> {errors.sizes}
             </p>
           )}
+        </div>
+
+        {/* Product Details Card */}
+        <div className='bg-white rounded-2xl shadow-lg p-6 border border-gray-100'>
+          <h3 className='text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2'>
+            <span className='w-1 h-6 bg-gray-900 rounded-full'></span>
+            Thông tin chi tiết sản phẩm
+          </h3>
+          
+          <div className='grid grid-cols-1 gap-4'>
+            {/* Material */}
+            <div>
+              <label className='block text-sm font-medium text-gray-700 mb-2'>
+                Chất liệu
+              </label>
+              <input
+                type="text"
+                value={material}
+                onChange={(e) => setMaterial(e.target.value)}
+                placeholder="Ví dụ: 100% Cotton Supima"
+                className='w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-gray-900 focus:ring-2 focus:ring-gray-900/20 outline-none transition-all duration-200'
+              />
+            </div>
+            
+            {/* Fit */}
+            <div>
+              <label className='block text-sm font-medium text-gray-700 mb-2'>
+                Form dáng
+              </label>
+              <input
+                type="text"
+                value={fit}
+                onChange={(e) => setFit(e.target.value)}
+                placeholder="Ví dụ: Regular Fit, Slim Fit"
+                className='w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-gray-900 focus:ring-2 focus:ring-gray-900/20 outline-none transition-all duration-200'
+              />
+            </div>
+            
+            {/* Care Instructions */}
+            <div>
+              <label className='block text-sm font-medium text-gray-700 mb-2'>
+                Hướng dẫn bảo quản
+              </label>
+              <input
+                type="text"
+                value={care}
+                onChange={(e) => setCare(e.target.value)}
+                placeholder="Ví dụ: Giặt máy 40°C, không sử dụng chất tẩy"
+                className='w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-gray-900 focus:ring-2 focus:ring-gray-900/20 outline-none transition-all duration-200'
+              />
+            </div>
+            
+            {/* Features */}
+            <div>
+              <label className='block text-sm font-medium text-gray-700 mb-2'>
+                Tính năng đặc biệt
+              </label>
+              <input
+                type="text"
+                value={features}
+                onChange={(e) => setFeatures(e.target.value)}
+                placeholder="Ví dụ: Chống nhăn, thấm hút mồ hôi tốt"
+                className='w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-gray-900 focus:ring-2 focus:ring-gray-900/20 outline-none transition-all duration-200'
+              />
+            </div>
+            
+            {/* Origin */}
+            <div>
+              <label className='block text-sm font-medium text-gray-700 mb-2'>
+                Xuất xứ
+              </label>
+              <input
+                type="text"
+                value={origin}
+                onChange={(e) => setOrigin(e.target.value)}
+                placeholder="Ví dụ: Sản xuất tại Việt Nam"
+                className='w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-gray-900 focus:ring-2 focus:ring-gray-900/20 outline-none transition-all duration-200'
+              />
+            </div>
+          </div>
         </div>
 
         {/* Product Images Card */}

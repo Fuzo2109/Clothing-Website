@@ -4,7 +4,7 @@ from datetime import datetime
 from bson import ObjectId
 
 class BlogBase(BaseModel):
-    title: str = Field(..., min_length=5, max_length=200)
+    title: str = Field(..., min_length=20, max_length=200)
     category: str
     content: str = Field(..., min_length=50)
     image: Optional[str] = None

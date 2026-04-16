@@ -21,15 +21,15 @@ const Hero = () => {
     {
       id: 2,
       image: "/src/assets/slider2.jpg",
-      brand: "THIẾT YẾU",
-      subtitle: "Phong cách tối giản hiện đại",
-      season: "HÀNG MỚI VỀ",
+      brand: "BỀN VỮNG",
+      subtitle: "Sự Lựa Chọn Của Người Đàn Ông Hiện Đại.",
+      season: "CHẤT LIỆU CAO CẤP",
     },
     {
       id: 3,
       image: "/src/assets/slider3.jpg",
       brand: "KINH ĐIỂN",
-      subtitle: "Bộ sưu tập di sản",
+      subtitle: "Nền tảng phong cách không lỗi thời",
       season: "NHỮNG MẪU VƯỢT THỜI GIAN",
     },
   ];

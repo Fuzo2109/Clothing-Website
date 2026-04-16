@@ -31,6 +31,7 @@ const Navbar = ({ containerStyles, setMenuOpened }) => { // nhận containerStyl
         { path: '/blogs', title: 'Blogs' },
         { path: '/testimonial', title: 'Đánh giá' },
         { path: '/contact', title: 'Liên hệ' },
+        { path: '/about', title: 'Về chúng tôi' },
     ]
 
     const handleCategoryClick = (slug) => {

@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import { ShopContext } from "../context/ShopContext";
-import Title from "../components/Title";
-import { FaStar } from "react-icons/fa";
+import { FaStar, FaBox, FaTruck, FaCheckCircle, FaClock, FaShoppingBag } from "react-icons/fa";
+import { Link } from "react-router-dom";
 import OrderTrackingModal from "../components/OrderTrackingModal";
 
 const MyOrders = () => {
@@ -56,118 +56,259 @@ const MyOrders = () => {
     }
   }, [user]);
 
+  // Get status badge style
+  const getStatusBadge = (status) => {
+    const badges = {
+      "Pending Payment": {
+        gradient: "from-gray-500 to-gray-600",
+        icon: <FaClock className="text-lg" />,
+        text: "Chờ thanh toán"
+      },
+      "Processing": {
+        gradient: "from-blue-500 to-indigo-600",
+        icon: <FaBox className="text-lg" />,
+        text: "Đang xử lý"
+      },
+      "Shipped": {
+        gradient: "from-purple-500 to-violet-600",
+        icon: <FaTruck className="text-lg" />,
+        text: "Đang giao"
+      },
+      "Delivered": {
+        gradient: "from-green-500 to-emerald-600",
+        icon: <FaCheckCircle className="text-lg" />,
+        text: "Đã giao"
+      }
+    };
+    return badges[status] || badges["Processing"];
+  };
+
+  // Get timeline progress
+  const getTimelineProgress = (status) => {
+    const steps = ["Pending Payment", "Processing", "Shipped", "Delivered"];
+    const currentIndex = steps.indexOf(status);
+    return currentIndex >= 0 ? currentIndex + 1 : 1;
+  };
+
   return (
-    <div className="max-padd-container py-16 pt-28 bg-primary">
-      <Title title1="Đơn hàng" title2="của tôi" titleStyles="pb-10" />
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100">
+      {/* Hero Section */}
+      <div className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white py-24 pt-32">
+        <div className="max-padd-container">
+          <div className="text-center">
+            <div className="inline-flex items-center gap-3 mb-4">
+              <div className="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                <FaShoppingBag className="text-2xl" />
+              </div>
+            </div>
+            <h1 className="text-5xl md:text-6xl font-bold mb-4">
+              Đơn hàng <span className="text-gray-400 font-light">của bạn</span>
+            </h1>
+            <p className="text-gray-400 text-lg">
+              Theo dõi và quản lý tất cả đơn hàng của bạn
+            </p>
+          </div>
+        </div>
+      </div>
 
-      {orders.map((order) => (
-        <div key={order._id} className="bg-white p-2 mt-3 rounded-sm">
+      <div className="max-padd-container py-16">
+        {orders.length === 0 ? (
+          /* Empty State */
+          <div className="text-center py-20">
+            <div className="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+              <FaShoppingBag className="text-5xl text-gray-400" />
+            </div>
+            <h3 className="text-2xl font-bold text-gray-900 mb-3">Chưa có đơn hàng nào</h3>
+            <p className="text-gray-600 mb-8">Bạn chưa đặt đơn hàng nào. Khám phá sản phẩm ngay!</p>
+            <Link
+              to="/collection"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="inline-block px-8 py-4 bg-gray-900 text-white rounded-lg font-bold hover:bg-gray-800 transition-all duration-300 shadow-lg hover:shadow-xl"
+            >
+              Khám phá sản phẩm
+            </Link>
+          </div>
+        ) : (
+          /* Orders List */
+          <div className="space-y-6">
+            {orders.map((order) => {
+              const statusBadge = getStatusBadge(order.status);
+              const progress = getTimelineProgress(order.status);
 
-          {/* Products List */}
-          {order.items.map((item, idx) => (
-            <div key={idx} className="text-gray-700 flex flex-col lg:flex-row gap-4 mb-3">
-              <div className="flex flex-[2] gap-x-3">
-                <div className="flexCenter bg-primary">
-                  <img src={item.product.image[0]} alt="" className="max-h-20 max-w-20 object-contain" />
-                </div>
+              return (
+                <div 
+                  key={order._id} 
+                  className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-lg border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300"
+                >
+                  {/* Card Header */}
+                  <div className="bg-gradient-to-r from-gray-50 to-white p-6 border-b border-gray-200">
+                    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                      <div className="flex items-center gap-4">
+                        <div className={`w-14 h-14 bg-gradient-to-br ${statusBadge.gradient} rounded-xl flex items-center justify-center text-white shadow-lg`}>
+                          {statusBadge.icon}
+                        </div>
+                        <div>
+                          <div className="flex items-center gap-2 mb-1">
+                            <h3 className="font-bold text-gray-900">Đơn hàng</h3>
+                            <span className="text-xs text-gray-500">#{order._id.slice(-8)}</span>
+                          </div>
+                          <p className="text-sm text-gray-600">
+                            {new Date(order.createdAt).toLocaleDateString('vi-VN', { 
+                              year: 'numeric', 
+                              month: 'long', 
+                              day: 'numeric' 
+                            })}
+                          </p>
+                        </div>
+                      </div>
 
-                <div className="block w-full">
-                  <h5 className="h5 capitalize line-clamp-1">{item.product.name}</h5>
-                  <div className="flex flex-wrap gap-3 max-sm:gap-y-1 mt-1">
-                    <div className="flex items-center gap-x-2">
-                      <h5 className="medium-14">Giá:</h5>
-                      <p>{formatCurrency(item.product.offerPrice)}{currency}</p>
-                    </div>
-                    <div className="flex items-center gap-x-2">
-                      <h5 className="medium-14">Số lượng:</h5>
-                      <p>{item.quantity}</p>
-                    </div>
-                    <div className="flex items-center gap-x-2">
-                      <h5 className="medium-14">Kích cỡ:</h5>
-                      <p>{item.size}</p>
+                      <div className={`inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r ${statusBadge.gradient} text-white rounded-lg font-semibold shadow-md`}>
+                        {statusBadge.icon}
+                        <span>{statusBadge.text}</span>
+                      </div>
                     </div>
                   </div>
 
-                  {/* Review Button - Only show if order is Delivered and not reviewed yet */}
-                  {order.status === "Delivered" && !reviewedProducts.has(item.product._id) && (
-                    <button
-                      onClick={() => navigate(`/product/${item.product._id}?review=true`)}
-                      className="mt-2 flex items-center gap-2 px-3 py-1.5 bg-yellow-50 hover:bg-yellow-100 text-yellow-700 border border-yellow-200 rounded-lg transition-colors text-sm font-medium"
-                    >
-                      <FaStar className="text-yellow-500" />
-                      <span>Viết đánh giá</span>
-                    </button>
-                  )}
+                  {/* Timeline Progress */}
+                  <div className="px-6 py-4 bg-gray-50/50">
+                    <div className="flex items-center justify-between relative">
+                      {/* Progress Bar Background */}
+                      <div className="absolute top-1/2 left-0 right-0 h-1 bg-gray-200 -translate-y-1/2 z-0"></div>
+                      {/* Progress Bar Fill */}
+                      <div 
+                        className="absolute top-1/2 left-0 h-1 bg-gradient-to-r from-blue-500 to-green-500 -translate-y-1/2 z-0 transition-all duration-500"
+                        style={{ width: `${((progress - 1) / 3) * 100}%` }}
+                      ></div>
 
-                  {/* Already Reviewed Badge */}
-                  {order.status === "Delivered" && reviewedProducts.has(item.product._id) && (
-                    <div className="mt-2 flex items-center gap-2 px-3 py-1.5 bg-green-50 text-green-700 border border-green-200 rounded-lg text-sm font-medium">
-                      <FaStar className="text-green-500" />
-                      <span>Đã đánh giá</span>
+                      {/* Steps */}
+                      {[
+                        { icon: <FaClock />, label: "Chờ" },
+                        { icon: <FaBox />, label: "Xử lý" },
+                        { icon: <FaTruck />, label: "Giao" },
+                        { icon: <FaCheckCircle />, label: "Hoàn thành" }
+                      ].map((step, index) => (
+                        <div key={index} className="flex flex-col items-center gap-2 z-10 relative">
+                          <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 ${
+                            index < progress 
+                              ? 'bg-gradient-to-br from-blue-500 to-green-500 text-white shadow-lg scale-110' 
+                              : 'bg-white text-gray-400 border-2 border-gray-200'
+                          }`}>
+                            {step.icon}
+                          </div>
+                          <span className={`text-xs font-medium hidden sm:block ${
+                            index < progress ? 'text-gray-900' : 'text-gray-500'
+                          }`}>
+                            {step.label}
+                          </span>
+                        </div>
+                      ))}
                     </div>
-                  )}
-                </div>
-              </div>
-            </div>
-          ))}
+                  </div>
 
-          {/* Order Summary */}
-          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-t border-gray-300 pt-3">
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-x-2">
-                <h5 className="medium-14">Mã đơn:</h5>
-                <p className="text-gray-400 text-xs break-all">{order._id}</p>
-              </div>
-              <div className="flex gap-4">
-                <div className="flex items-center gap-x-2">
-                  <h5 className="medium-14">Thanh toán:</h5>
-                  <p className="text-gray-400 text-sm">
-                    {order.isPaid ? "Đã thanh toán" : "Chưa thanh toán"}
-                  </p>
-                <div className="flex items-center gap-x-2">
-                  <h5 className="medium-14">Phương thức:</h5>
-                  <p className="text-gray-400 text-sm">{order.paymentMethod}</p>
-                </div>
-                </div>
-              </div>
-               <div className="flex gap-4">
-                <div className="flex items-center gap-x-2">
-                  <h5 className="medium-14">Ngày:</h5>
-                  <p className="text-gray-400 text-sm">
-                    {new Date(order.createdAt).toDateString()}
-                  </p>
-                </div>
-                <div className="flex items-center gap-x-2">
-                  <h5 className="medium-14">Tổng tiền:</h5>
-                  <p className="text-gray-400 text-sm">
-                     {formatCurrency(order.amount)}{currency}
-                  </p>
-                </div>
-              </div>
-            </div>
+                  {/* Products List */}
+                  <div className="p-6">
+                    <div className="space-y-4">
+                      {order.items.map((item, idx) => (
+                        <div 
+                          key={idx} 
+                          className="flex gap-4 p-4 bg-gray-50/50 rounded-xl hover:bg-gray-50 transition-colors"
+                        >
+                          {/* Product Image */}
+                          <div className="w-24 h-24 bg-white rounded-lg overflow-hidden shadow-sm flex-shrink-0">
+                            <img 
+                              src={item.product.image[0]} 
+                              alt={item.product.name}
+                              className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                            />
+                          </div>
 
-            <div className="flex gap-3">
-              <div className="flex items-center gap-2">
-                <h5 className="medium-14">Trạng thái:</h5>
-                <div className="flex items-center gap-1">
-                  <span className="min-w-2 h-2 rounded-full bg-green-500"></span>
-                  <p>{translateStatus(order.status)}</p>
+                          {/* Product Info */}
+                          <div className="flex-1 min-w-0">
+                            <h4 className="font-bold text-gray-900 mb-2 line-clamp-1 capitalize">
+                              {item.product.name}
+                            </h4>
+                            <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                              <div className="flex items-center gap-1">
+                                <span className="text-gray-600">Giá:</span>
+                                <span className="font-semibold text-gray-900">
+                                  {formatCurrency(item.product.offerPrice)}{currency}
+                                </span>
+                              </div>
+                              <div className="flex items-center gap-1">
+                                <span className="text-gray-600">SL:</span>
+                                <span className="font-semibold text-gray-900">{item.quantity}</span>
+                              </div>
+                              <div className="flex items-center gap-1">
+                                <span className="text-gray-600">Size:</span>
+                                <span className="font-semibold text-gray-900">{item.size}</span>
+                              </div>
+                            </div>
+
+                            {/* Review Button */}
+                            {order.status === "Delivered" && !reviewedProducts.has(item.product._id) && (
+                              <button
+                                onClick={() => navigate(`/product/${item.product._id}?review=true`)}
+                                className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 text-white rounded-lg transition-all duration-300 shadow-md hover:shadow-lg font-medium text-sm"
+                              >
+                                <FaStar />
+                                <span>Viết đánh giá</span>
+                              </button>
+                            )}
+
+                            {/* Already Reviewed Badge */}
+                            {order.status === "Delivered" && reviewedProducts.has(item.product._id) && (
+                              <div className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-lg font-medium text-sm shadow-md">
+                                <FaStar />
+                                <span>Đã đánh giá</span>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Card Footer */}
+                  <div className="px-6 py-4 bg-gradient-to-r from-gray-50 to-white border-t border-gray-200">
+                    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                      {/* Order Details */}
+                      <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
+                        <div>
+                          <span className="text-gray-600">Thanh toán:</span>
+                          <span className={`ml-2 font-semibold ${order.isPaid ? 'text-green-600' : 'text-orange-600'}`}>
+                            {order.isPaid ? "Đã thanh toán" : "Chưa thanh toán"}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="text-gray-600">Phương thức:</span>
+                          <span className="ml-2 font-semibold text-gray-900">{order.paymentMethod}</span>
+                        </div>
+                        <div className="col-span-2">
+                          <span className="text-gray-600">Tổng tiền:</span>
+                          <span className="ml-2 font-bold text-lg text-gray-900">
+                            {formatCurrency(order.amount)}{currency}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Action Button */}
+                      <button
+                        onClick={() => {
+                          setSelectedOrder(order);
+                          setShowTracking(true);
+                        }}
+                        className="px-6 py-3 bg-gray-900 hover:bg-gray-800 text-white rounded-lg font-semibold transition-all duration-300 shadow-md hover:shadow-lg whitespace-nowrap"
+                      >
+                        Theo dõi đơn hàng
+                      </button>
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <button
-                onClick={() => {
-                  setSelectedOrder(order);
-                  setShowTracking(true);
-                }}
-                className="btn-secondary !py-1 !text-xs rounded-sm"
-              >
-                Theo dõi đơn hàng
-              </button>
-            </div>
+              );
+            })}
           </div>
-
-        </div>
-      ))}
+        )}
+      </div>
 
       {/* Order Tracking Modal */}
       <OrderTrackingModal 

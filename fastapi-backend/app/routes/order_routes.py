@@ -43,6 +43,13 @@ async def update_product_quantity(product_id: str, quantity_change: int):
 @router.post("/cod", response_model=dict)
 async def place_cod_order(order_data: OrderCreate, request: Request, user: dict = Depends(auth_user)):
     """Place order with Cash on Delivery"""
+    # Validate items không rỗng
+    if not order_data.items or len(order_data.items) == 0:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Giỏ hàng trống! Không thể đặt hàng."
+        )
+    
     products_collection = await get_collection("products")
     orders_collection = await get_collection("orders")
     users_collection = await get_collection("users")
@@ -118,6 +125,13 @@ async def place_cod_order(order_data: OrderCreate, request: Request, user: dict 
 @router.post("/stripe", response_model=dict)
 async def place_stripe_order(order_data: OrderCreate, request: Request, user: dict = Depends(auth_user)):
     """Place order with Stripe payment"""
+    # Validate items không rỗng
+    if not order_data.items or len(order_data.items) == 0:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Giỏ hàng trống! Không thể đặt hàng."
+        )
+    
     products_collection = await get_collection("products")
     orders_collection = await get_collection("orders")
     
@@ -238,6 +252,13 @@ async def place_vnpay_order(order_data: OrderCreate, request: Request, user: dic
     print(f"   User: {user.get('email')}")
     print(f"   Items count: {len(order_data.items)}")
     print("=" * 60)
+    
+    # Validate items không rỗng
+    if not order_data.items or len(order_data.items) == 0:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Giỏ hàng trống! Không thể đặt hàng."
+        )
     
     products_collection = await get_collection("products")
     orders_collection = await get_collection("orders")
@@ -454,6 +475,49 @@ async def update_order(order_update: OrderUpdate, staff: dict = Depends(auth_sta
         "success": True,
         "message": "Cập nhật đơn hàng thành công"
     }
+
+@router.post("/delete", response_model=dict)
+async def delete_order(request: dict, staff: dict = Depends(auth_staff)):
+    """Delete order - Admin/Staff only"""
+    orders_collection = await get_collection("orders")
+    products_collection = await get_collection("products")
+    
+    order_id = request.get("orderId")
+    if not order_id:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Thiếu orderId"
+        )
+    
+    # Kiểm tra order tồn tại
+    order = await orders_collection.find_one({"_id": ObjectId(order_id)})
+    if not order:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Đơn hàng không tồn tại"
+        )
+    
+    # Nếu đơn hàng chưa bị hủy và chưa giao, hoàn lại số lượng sản phẩm
+    if order.get("status") not in ["Cancelled", "Delivered"]:
+        for item in order.get("items", []):
+            product_id = item["product"]["_id"]
+            quantity = item["quantity"]
+            # Hoàn lại số lượng vào kho
+            await update_product_quantity(product_id, quantity)
+    
+    # Xóa đơn hàng
+    result = await orders_collection.delete_one({"_id": ObjectId(order_id)})
+    
+    if result.deleted_count > 0:
+        return {
+            "success": True,
+            "message": "Đã xóa đơn hàng thành công"
+        }
+    else:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Không thể xóa đơn hàng"
+        )
 
 @router.post("/verify-stripe", response_model=dict)
 async def verify_stripe_payment(session_id: str, request: Request, user: dict = Depends(auth_user)):

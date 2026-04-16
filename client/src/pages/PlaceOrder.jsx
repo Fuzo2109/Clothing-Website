@@ -58,6 +58,13 @@ const PlaceOrder = () => {
         }
       }
 
+      // Kiểm tra giỏ hàng có sản phẩm không
+      if (orderItems.length === 0) {
+        toast.error("Giỏ hàng trống! Vui lòng thêm sản phẩm trước khi đặt hàng.");
+        navigate("/collection");
+        return;
+      }
+
       // Convert orderItems to items array for backend
       let items = orderItems.map(item => ({
         product: item._id,

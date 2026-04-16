@@ -231,9 +231,9 @@ const ProductDetails = () => {
                       onClick={() => setSize(item)}
                       className={`${
                         item === size
-                          ? "ring-1 ring-slate-900/20"
-                          : "ring-1 ring-slate-900/5"
-                      } medium-14 h-8 w-10 bg-primary rounded-none`}
+                       ? "bg-gradient-to-br from-gray-900 to-gray-700 text-white shadow-lg scale-110 ring-2 ring-gray-900"
+                          : "bg-white text-gray-700 hover:bg-gray-100 ring-1 ring-gray-200"
+                      } medium-14 h-10 w-12 rounded-lg transition-all duration-300 font-semibold`}
                     >
                       {item}
                     </button>

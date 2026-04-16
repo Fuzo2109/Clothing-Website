@@ -58,7 +58,7 @@ const BlogDetails = () => {
   // Format date
   const formatDate = (dateString) => {
     const options = { year: 'numeric', month: 'long', day: 'numeric' }
-    return new Date(dateString).toLocaleDateString('en-US', options)
+    return new Date(dateString).toLocaleDateString('vi-VN', options)
   }
 
   // Copy link to clipboard
@@ -81,14 +81,14 @@ const BlogDetails = () => {
     return (
       <section className="max-padd-container py-16 md:py-24">
         <div className="text-center py-16">
-          <h1 className="text-4xl font-bold text-gray-800 mb-4">Blog Not Found</h1>
-          <p className="text-xl text-gray-500 mb-8">The blog you're looking for doesn't exist or has been removed.</p>
+          <h1 className="text-4xl font-bold text-gray-800 mb-4">Blog không tìm thấy</h1>
+          <p className="text-xl text-gray-500 mb-8">Bài viết bạn đang tìm kiếm không tồn tại hoặc đã bị xóa.</p>
           <button
             onClick={() => navigate('/blogs')}
             className="inline-flex items-center gap-2 px-6 py-3 bg-tertiary text-white hover:bg-secondary transition-all duration-300"
           >
             <FiArrowLeft />
-            Back to Blogs
+            Quay lại Blogs
           </button>
         </div>
       </section>
@@ -104,7 +104,7 @@ const BlogDetails = () => {
           className="inline-flex items-center gap-2 text-gray-600 hover:text-tertiary transition-colors duration-300 text-sm font-medium"
         >
           <FiArrowLeft className="text-lg" />
-          Back to Blogs
+          Quay lại Blogs
         </button>
       </div>
 
@@ -130,7 +130,7 @@ const BlogDetails = () => {
             className="flex items-center gap-2 hover:text-tertiary transition-colors"
           >
             <FiShare2 />
-            <span>Share</span>
+            <span>Chia sẻ</span>
           </button>
         </div>
 
@@ -164,7 +164,7 @@ const BlogDetails = () => {
         {/* Related Blogs */}
         {relatedBlogs.length > 0 && (
           <div className="mt-16 pt-16 border-t border-gray-200">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8">Related Articles</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8">Bài Viết Liên Quan</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {relatedBlogs.map((relatedBlog) => (
                 <div
@@ -205,7 +205,7 @@ const BlogDetails = () => {
             className="inline-flex items-center gap-2 px-6 py-3 bg-gray-100 text-gray-700 hover:bg-tertiary hover:text-white transition-all duration-300"
           >
             <FiArrowLeft />
-            Back to All Blogs
+            Quay lại Tất cả Blogs
           </button>
         </div>
       </div>

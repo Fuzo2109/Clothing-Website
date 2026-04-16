@@ -10,33 +10,23 @@ const Footer = () => {
         { name: "Bán chạy", path: "/collection" },
         { name: "Ưu đãi", path: "/collection" },
         { name: "Liên hệ", path: "/contact" },
-        { name: "Câu hỏi thường gặp", path: "/contact" },
-      ],
-    },
-    {
-      title: "Cần hỗ trợ?",
-      links: [
-        { name: "Thông tin giao hàng", path: "/contact" },
-        { name: "Chính sách đổi trả", path: "/contact" },
-        { name: "Phương thức thanh toán", path: "/contact" },
         { name: "Theo dõi đơn hàng", path: "/my-orders" },
-        { name: "Liên hệ", path: "/contact" },
       ],
     },
   ];
 
   const socialLinks = [
-    { icon: <FaInstagram />, name: "Instagram", url: "#" },
-    { icon: <FaTwitter />, name: "Twitter", url: "#" },
-    { icon: <FaFacebookF />, name: "Facebook", url: "#" },
-    { icon: <FaYoutube />, name: "YouTube", url: "#" },
+    { icon: <FaInstagram />, name: "Instagram", url: "https://www.facebook.com/AnhNguyen10082000" },
+    { icon: <FaTwitter />, name: "Twitter", url: "https://www.facebook.com/AnhNguyen10082000" },
+    { icon: <FaFacebookF />, name: "Facebook", url: "https://www.facebook.com/AnhNguyen10082000" },
+    { icon: <FaYoutube />, name: "YouTube", url: "https://www.facebook.com/AnhNguyen10082000" },
   ];
 
   return (
     <footer className="bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
       <div className="max-padd-container py-16">
         {/* Top Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-12 border-b border-gray-700">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 pb-12 border-b border-gray-700">
           {/* Brand Section */}
           <div className="lg:col-span-2">
             <Link 
