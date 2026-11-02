@@ -1,10 +1,10 @@
 # 🛍️ Veloura - E-commerce Fashion Platform
 
-> Hệ thống thương mại điện tử thời trang hiện đại với AI Chatbot & RAG
+> A modern fashion e-commerce system with an AI Chatbot & RAG
 
-## 👥 Thành Viên Nhóm
+## 👥 Team Members
 
-| Họ và Tên | MSSV |
+| Full Name | Student ID |
 |-----------|------|
 | **Dương Ngọc Linh Đan** | 2374802010091 |
 | **Võ Ngọc Phú** | 2374802010390 |
@@ -14,20 +14,20 @@
 
 ---
 
-## 📋 Tổng Quan Dự Án
+## 📋 Project Overview
 
-**Veloura** là một nền tảng thương mại điện tử thời trang full-stack, được xây dựng với công nghệ hiện đại và tích hợp AI Chatbot thông minh sử dụng RAG (Retrieval-Augmented Generation) để tư vấn sản phẩm cho khách hàng.
+**Veloura** is a full-stack fashion e-commerce platform built with modern technologies and integrated with an intelligent AI Chatbot that uses RAG (Retrieval-Augmented Generation) to give customers product advice.
 
-### 🎯 Mục Tiêu
-- Xây dựng hệ thống e-commerce hoàn chỉnh với trải nghiệm mua sắm mượt mà
-- Tích hợp AI Chatbot thông minh hỗ trợ tìm kiếm và tư vấn sản phẩm
-- Quản lý đa vai trò: Admin, Staff, Customer với phân quyền rõ ràng
-- Thanh toán đa dạng: COD, Stripe, VNPay
-- Hệ thống blog và đánh giá sản phẩm
+### 🎯 Goals
+- Build a complete e-commerce system with a smooth shopping experience
+- Integrate an intelligent AI Chatbot that helps customers search for and choose products
+- Multi-role management: Admin, Staff, Customer with clear permissions
+- Multiple payment methods: COD, Stripe, VNPay
+- Blog system and product reviews
 
 ---
 
-## 🏗️ Kiến Trúc Hệ Thống
+## 🏗️ System Architecture
 
 ### **Frontend** (React + Vite)
 ```
@@ -91,10 +91,10 @@ fastapi-backend/
 
 ---
 
-## 🚀 Công Nghệ Sử Dụng
+## 🚀 Technologies Used
 
 ### **Frontend Technologies**
-| Công nghệ | Phiên bản | Mục đích |
+| Technology | Version | Purpose |
 |-----------|-----------|----------|
 | **React** | 19.1.0 | UI Library |
 | **Vite** | 6.3.5 | Build Tool |
@@ -108,7 +108,7 @@ fastapi-backend/
 | **Lucide React** | 0.554.0 | Modern Icons |
 
 ### **Backend Technologies**
-| Công nghệ | Phiên bản | Mục đích |
+| Technology | Version | Purpose |
 |-----------|-----------|----------|
 | **FastAPI** | 0.115.0 | Web Framework |
 | **Motor** | 3.6.0 | Async MongoDB Driver |
@@ -122,45 +122,45 @@ fastapi-backend/
 | **Google Generative AI** | 0.8.3 | Gemini API (AI) |
 
 ### **Database & AI**
-- **MongoDB Atlas** - NoSQL Database với Vector Search
+- **MongoDB Atlas** - NoSQL Database with Vector Search
 - **Google Gemini** - AI Model (text-embedding-004, gemini-1.5-flash)
-- **RAG (Retrieval-Augmented Generation)** - AI Chatbot thông minh
+- **RAG (Retrieval-Augmented Generation)** - Intelligent AI Chatbot
 
 ---
 
-## ✨ Tính Năng Chính
+## ✨ Key Features
 
 ### 🛒 **E-commerce Core**
--  Xem danh sách sản phẩm với filter, sort, search
--  Chi tiết sản phẩm với hình ảnh, mô tả, đánh giá
--  Giỏ hàng realtime với cập nhật số lượng
--  Wishlist (Danh sách yêu thích)
--  Đặt hàng với COD, Stripe, VNPay
--  Theo dõi đơn hàng realtime
--  Quản lý profile người dùng
+-  Browse the product list with filter, sort, and search
+-  Product details with images, description, and reviews
+-  Real-time shopping cart with quantity updates
+-  Wishlist
+-  Checkout with COD, Stripe, VNPay
+-  Real-time order tracking
+-  User profile management
 
 ### 🤖 **AI Chatbot (RAG)**
--  Chatbot thông minh tư vấn sản phẩm
--  Tìm kiếm sản phẩm bằng ngôn ngữ tự nhiên
--  Vector Search với MongoDB Atlas
--  Embeddings từ Google Gemini (768 dimensions)
--  Response từ Gemini 1.5 Flash
--  Context từ Products, Blogs, Categories
+-  Intelligent chatbot for product advice
+-  Product search using natural language
+-  Vector Search with MongoDB Atlas
+-  Embeddings from Google Gemini (768 dimensions)
+-  Responses from Gemini 1.5 Flash
+-  Context from Products, Blogs, Categories
 
-### 👔 **Quản Lý Admin/Staff**
--  Dashboard với thống kê, biểu đồ
--  Quản lý sản phẩm (CRUD)
--  Quản lý đơn hàng, cập nhật trạng thái
--  Quản lý categories
--  Quản lý blog (thêm, sửa, xóa, publish)
--  Quản lý testimonials (duyệt đánh giá)
--  Quản lý khách hàng
--  Báo cáo doanh thu chi tiết
--  Phân quyền Admin vs Staff
+### 👔 **Admin/Staff Management**
+-  Dashboard with statistics and charts
+-  Product management (CRUD)
+-  Order management and status updates
+-  Category management
+-  Blog management (create, edit, delete, publish)
+-  Testimonial management (review approval)
+-  Customer management
+-  Detailed revenue reports
+-  Admin vs Staff permissions
 
 ### 🔐 **Authentication & Security**
 -  JWT Authentication (httponly cookies)
--  Password hashing với bcrypt
+-  Password hashing with bcrypt
 -  Email verification
 -  Role-based access control (Admin/Staff/Customer)
 -  Secure payment integration
@@ -172,36 +172,36 @@ fastapi-backend/
 -  Payment verification & webhooks
 
 ### 📧 **Email Service**
--  Welcome email sau khi đăng ký
+-  Welcome email after registration
 -  Email verification
 -  Order confirmation emails
 -  SMTP integration (Gmail)
 
 ### 📝 **Blog System**
--  Tạo và quản lý blog posts
--  Categories cho blogs
+-  Create and manage blog posts
+-  Categories for blogs
 -  Publish/Draft status
 -  Featured images
--  Tìm kiếm và filter blogs
+-  Search and filter blogs
 
 ### ⭐ **Reviews & Testimonials**
--  Đánh giá sản phẩm (1-5 sao)
--  Testimonials từ khách hàng
--  Admin duyệt testimonials
+-  Product reviews (1-5 stars)
+-  Customer testimonials
+-  Admin approval of testimonials
 
 ---
 
-## 🔧 Cài Đặt & Chạy Dự Án
+## 🔧 Installation & Running the Project
 
 ### **1. Prerequisites**
 ```bash
-# Cài đặt Node.js (v18+)
+# Install Node.js (v18+)
 node --version
 
-# Cài đặt Python (v3.9+)
+# Install Python (v3.9+)
 python3 --version
 
-# Cài đặt MongoDB hoặc sử dụng MongoDB Atlas
+# Install MongoDB or use MongoDB Atlas
 ```
 
 ### **2. Clone Repository**
@@ -214,22 +214,22 @@ cd Clothing-website
 ```bash
 cd fastapi-backend
 
-# Tạo virtual environment
+# Create a virtual environment
 python3 -m venv venv
 source venv/bin/activate  # macOS/Linux
 # venv\Scripts\activate   # Windows
 
-# Cài đặt dependencies
+# Install dependencies
 pip install -r requirements.txt
 
-# Tạo file .env từ template
+# Create the .env file from the template
 cp .env.example .env
 
-# Chỉnh sửa .env với thông tin của bạn
+# Edit .env with your own settings
 nano .env
 ```
 
-**Cấu hình .env:**
+**.env configuration:**
 ```env
 # MongoDB
 MONGODB_URL=mongodb+srv://<username>:<password>@cluster.mongodb.net/
@@ -273,56 +273,56 @@ ADMIN_EMAIL=admin@veloura.com
 ADMIN_PASSWORD=admin123
 ```
 
-**Import dữ liệu mẫu:**
+**Import sample data:**
 ```bash
-# Import collections vào MongoDB
+# Import collections into MongoDB
 cd mongodb_collections
-# Xem hướng dẫn trong mongodb_collections/README.md
+# See the instructions in mongodb_collections/README.md
 
-# Tạo vector embeddings cho RAG
+# Generate vector embeddings for RAG
 cd ../scripts
 python3 regenerate_embeddings.py
 ```
 
-**Chạy Backend:**
+**Run the Backend:**
 ```bash
 cd ..
 python3 -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Backend chạy tại: http://localhost:8000
+Backend runs at: http://localhost:8000
 API Docs: http://localhost:8000/docs
 
 ### **4. Setup Frontend**
 ```bash
-# Mở terminal mới
+# Open a new terminal
 cd client
 
-# Cài đặt dependencies
+# Install dependencies
 npm install
 
-# Tạo file .env (nếu cần)
+# Create a .env file (if needed)
 echo "VITE_API_URL=http://localhost:8000" > .env
 
-# Chạy frontend
+# Run the frontend
 npm run dev
 ```
 
-Frontend chạy tại: http://localhost:5173
+Frontend runs at: http://localhost:5173
 
 ---
 
-## 🔑 Tài Khoản Mẫu
+## 🔑 Sample Accounts
 
 ### **Admin Account**
 - Email: `admin@veloura.com`
 - Password: `admin123`
-- Quyền: Full access (tất cả chức năng)
+- Permissions: Full access (all features)
 
 ### **Staff Account**
 - Email: `staff@veloura.com`
 - Password: `staff123`
-- Quyền: Quản lý sản phẩm, đơn hàng, blogs
+- Permissions: Manage products, orders, blogs
 
 ### **Customer Account**
 - Email: `john.doe@example.com`
@@ -334,78 +334,78 @@ Frontend chạy tại: http://localhost:5173
 
 ### **Authentication**
 ```
-POST   /api/user/register        # Đăng ký customer
-POST   /api/user/login           # Đăng nhập customer
-POST   /api/user/logout          # Đăng xuất
-GET    /api/user/profile         # Xem profile
-POST   /api/admin/login          # Đăng nhập admin/staff
+POST   /api/user/register        # Customer registration
+POST   /api/user/login           # Customer login
+POST   /api/user/logout          # Logout
+GET    /api/user/profile         # View profile
+POST   /api/admin/login          # Admin/staff login
 ```
 
 ### **Products**
 ```
-GET    /api/product/list         # Danh sách sản phẩm
-GET    /api/product/{id}         # Chi tiết sản phẩm
-POST   /api/product/add          # Thêm sản phẩm [Staff]
-PUT    /api/product/{id}         # Cập nhật sản phẩm [Staff]
-DELETE /api/product/{id}         # Xóa sản phẩm [Staff]
+GET    /api/product/list         # Product list
+GET    /api/product/{id}         # Product details
+POST   /api/product/add          # Add product [Staff]
+PUT    /api/product/{id}         # Update product [Staff]
+DELETE /api/product/{id}         # Delete product [Staff]
 ```
 
 ### **Orders**
 ```
-POST   /api/order/cod            # Đặt hàng COD
-POST   /api/order/stripe         # Đặt hàng Stripe
-POST   /api/order/vnpay          # Đặt hàng VNPay
-GET    /api/order/user           # Đơn hàng của user
-GET    /api/order/list           # Tất cả đơn hàng [Staff]
-PUT    /api/order/{id}/status    # Cập nhật trạng thái [Staff]
+POST   /api/order/cod            # Place COD order
+POST   /api/order/stripe         # Place Stripe order
+POST   /api/order/vnpay          # Place VNPay order
+GET    /api/order/user           # User's orders
+GET    /api/order/list           # All orders [Staff]
+PUT    /api/order/{id}/status    # Update status [Staff]
 ```
 
 ### **AI Chatbot**
 ```
-POST   /api/chat                 # Chat với AI
-POST   /api/chat/stream          # Chat với streaming response
+POST   /api/chat                 # Chat with AI
+POST   /api/chat/stream          # Chat with streaming response
 ```
 
 ### **Blogs**
 ```
-GET    /api/blog/list            # Danh sách blogs
-GET    /api/blog/{id}            # Chi tiết blog
-POST   /api/blog/add             # Thêm blog [Staff]
-PUT    /api/blog/{id}            # Cập nhật blog [Staff]
-DELETE /api/blog/{id}            # Xóa blog [Staff]
+GET    /api/blog/list            # Blog list
+GET    /api/blog/{id}            # Blog details
+POST   /api/blog/add             # Add blog [Staff]
+PUT    /api/blog/{id}            # Update blog [Staff]
+DELETE /api/blog/{id}            # Delete blog [Staff]
 ```
 
 ### **Reviews**
 ```
-POST   /api/review/add           # Thêm review
-GET    /api/review/product/{id}  # Reviews của sản phẩm
+POST   /api/review/add           # Add review
+GET    /api/review/product/{id}  # Product reviews
 ```
 
-Xem đầy đủ: http://localhost:8000/docs
+Full reference: http://localhost:8000/docs
 
 ---
 
 ## 🤖 AI Chatbot RAG System
 
-### **Cách Hoạt Động**
+### **How It Works**
 
-1. **User gửi câu hỏi** → "Tìm áo thun nam giá rẻ"
+1. **User sends a question** → "Find cheap men's t-shirts"
 
-2. **Generate Embedding** → Gemini text-embedding-004 chuyển query thành vector 768 chiều
+2. **Generate Embedding** → Gemini text-embedding-004 converts the query into a 768-dimensional vector
 
-3. **Vector Search** → MongoDB Atlas tìm kiếm sản phẩm tương tự bằng cosine similarity
+3. **Vector Search** → MongoDB Atlas searches for similar products using cosine similarity
 
-4. **Retrieve Context** → Lấy top 5 sản phẩm liên quan nhất
+4. **Retrieve Context** → Gets the top 5 most relevant products
 
-5. **Build Prompt** → Kết hợp query + context + conversation history
+5. **Build Prompt** → Combines query + context + conversation history
 
-6. **Generate Response** → Gemini 1.5 Flash tạo câu trả lời tự nhiên bằng tiếng Việt
+6. **Generate Response** → Gemini 1.5 Flash generates a natural answer in Vietnamese
 
-7. **Return Answer** → Trả về danh sách sản phẩm với tên, giá, link
+7. **Return Answer** → Returns a list of products with name, price, and link
 
 ### **Vector Search Setup**
 
-Chi tiết cấu hình MongoDB Atlas Vector Search: [`MONGODB_VECTOR_SEARCH_SETUP.md`](fastapi-backend/MONGODB_VECTOR_SEARCH_SETUP.md)
+MongoDB Atlas Vector Search configuration details: [`MONGODB_VECTOR_SEARCH_SETUP.md`](fastapi-backend/MONGODB_VECTOR_SEARCH_SETUP.md)
 
 **Vector Indexes:**
 - `vector_index_products` - 768 dimensions, cosine similarity
@@ -487,36 +487,36 @@ Chi tiết cấu hình MongoDB Atlas Vector Search: [`MONGODB_VECTOR_SEARCH_SETU
 
 ---
 
-## 📊 Chức Năng Admin
+## 📊 Admin Features
 
 ### **Dashboard**
-- Tổng quan doanh thu
-- Biểu đồ bán hàng theo thời gian
-- Top sản phẩm bán chạy
-- Đơn hàng gần đây
+- Revenue overview
+- Sales charts over time
+- Top-selling products
+- Recent orders
 
-### **Quản Lý Sản Phẩm**
-- Thêm sản phẩm mới với upload ảnh Cloudinary
-- Chỉnh sửa thông tin sản phẩm
-- Xóa sản phẩm
-- Quản lý categories, sizes, bestseller
+### **Product Management**
+- Add new products with Cloudinary image upload
+- Edit product information
+- Delete products
+- Manage categories, sizes, bestsellers
 
-### **Quản Lý Đơn Hàng**
-- Xem tất cả đơn hàng
-- Filter theo trạng thái
-- Cập nhật trạng thái đơn hàng
-- Xem chi tiết đơn hàng
+### **Order Management**
+- View all orders
+- Filter by status
+- Update order status
+- View order details
 
-### **Quản Lý Blog**
-- Tạo blog mới với editor
+### **Blog Management**
+- Create new blogs with an editor
 - Upload featured image
 - Publish/Draft status
-- Categories cho blog
+- Categories for blogs
 
-### **Báo Cáo**
-- Doanh thu theo ngày/tháng/năm
-- Top khách hàng
-- Sản phẩm bán chạy
+### **Reports**
+- Revenue by day/month/year
+- Top customers
+- Best-selling products
 - Export CSV
 
 ---
@@ -525,7 +525,7 @@ Chi tiết cấu hình MongoDB Atlas Vector Search: [`MONGODB_VECTOR_SEARCH_SETU
 
 - **JWT Authentication** - Secure token-based auth
 - **HTTP-only Cookies** - Prevent XSS attacks
-- **Password Hashing** - Bcrypt với salt
+- **Password Hashing** - Bcrypt with salt
 - **CORS Protection** - Whitelist domains
 - **Input Validation** - Pydantic models
 - **SQL Injection Prevention** - MongoDB queries
@@ -541,7 +541,7 @@ Chi tiết cấu hình MongoDB Atlas Vector Search: [`MONGODB_VECTOR_SEARCH_SETU
 # Production mode
 uvicorn main:app --host 0.0.0.0 --port 8000
 
-# Với Gunicorn (recommended)
+# With Gunicorn (recommended)
 gunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
 ```
 
@@ -558,13 +558,13 @@ vercel deploy --prod
 ```
 
 ### **Environment Variables**
-- Sử dụng `.env` cho development
-- Sử dụng environment variables trên server cho production
-- **Không commit .env vào Git**
+- Use `.env` for development
+- Use server environment variables for production
+- **Do not commit .env to Git**
 
 ---
 
-## 📚 Tài Liệu Tham Khảo
+## 📚 References
 
 ### **Backend Documentation**
 - [FastAPI Documentation](https://fastapi.tiangolo.com/)
@@ -588,10 +588,10 @@ vercel deploy --prod
 
 ## 🤝 Contributing
 
-Nếu bạn muốn đóng góp cho dự án:
+If you would like to contribute to the project:
 
 1. Fork repository
-2. Tạo branch mới (`git checkout -b feature/AmazingFeature`)
+2. Create a new branch (`git checkout -b feature/AmazingFeature`)
 3. Commit changes (`git commit -m 'Add some AmazingFeature'`)
 4. Push to branch (`git push origin feature/AmazingFeature`)
 5. Open Pull Request
@@ -600,13 +600,13 @@ Nếu bạn muốn đóng góp cho dự án:
 
 ## 📝 License
 
-MIT License - Xem file [LICENSE](LICENSE) để biết thêm chi tiết.
+MIT License - See the [LICENSE](LICENSE) file for more details.
 
 ---
 
-## 📞 Liên Hệ
+## 📞 Contact
 
-Nếu có câu hỏi hoặc góp ý về dự án, vui lòng liên hệ qua:
+If you have any questions or feedback about the project, please contact us via:
 
 - **GitHub Issues**: [Create an issue](https://github.com/Yui-Mika/Clothing-website/issues)
 - **Email**: support@veloura.com
@@ -627,8 +627,8 @@ Nếu có câu hỏi hoặc góp ý về dự án, vui lòng liên hệ qua:
 
 <div align="center">
 
-**Được xây dựng với ❤️ bởi Nhóm Veloura**
+**Built with ❤️ by the Veloura Team**
 
-⭐ Star project này nếu bạn thấy hữu ích!
+⭐ Star this project if you find it useful!
 
 </div>
